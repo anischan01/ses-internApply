@@ -1,0 +1,12 @@
+Options -Indexes
+
+# Deny access to environment files and private project/database files on Apache 2.4+
+<FilesMatch "^(\.env(\..*)?|database\.sql|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# Deny access to hidden files and directories (except ACME well-known paths).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule "(^|/)\.(?!well-known/)" - [F]
+</IfModule>

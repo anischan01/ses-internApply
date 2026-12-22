@@ -1,0 +1,18 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies (install with Composer when needed)
+/vendor/
+
+# User-uploaded documents and generated files
+/storage/uploads/*
+!/storage/uploads/.htaccess
+!/storage/uploads/index.html
+
+# Local/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
