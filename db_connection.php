@@ -9,6 +9,7 @@ const UPLOAD_DIR = __DIR__ . '/storage/uploads';
 date_default_timezone_set('Asia/Kuala_Lumpur');
 
 $dbHost = app_env('DB_HOST');
+$dbPort = app_env('DB_PORT', '3306');
 $dbName = app_env('DB_NAME');
 $dbUser = app_env('DB_USER');
 $dbPass = app_env('DB_PASS', '');
@@ -28,16 +29,22 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 
+$pdoOptions = [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES => false,
+];
+
+if ($dbHost !== 'localhost' && $dbHost !== '127.0.0.1') {
+    $pdoOptions[PDO::MYSQL_ATTR_SSL_CA] = '/etc/ssl/certs/ca-certificates.crt';
+}
+
 try {
     $pdo = new PDO(
-        'mysql:host=' . $dbHost . ';dbname=' . $dbName . ';charset=utf8mb4',
+        'mysql:host=' . $dbHost . ';port=' . $dbPort . ';dbname=' . $dbName . ';charset=utf8mb4',
         $dbUser,
         $dbPass,
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
+        $pdoOptions
     );
 } catch (PDOException $exception) {
     error_log('InternApply database connection failed: ' . $exception->getMessage());
