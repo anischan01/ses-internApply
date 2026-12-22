@@ -20,7 +20,7 @@ if ($dbHost === null || $dbHost === '' || $dbName === null || $dbName === '' || 
 }
 
 if (session_status() !== PHP_SESSION_ACTIVE) {
-    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'|| (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
     session_set_cookie_params([
         'httponly' => true,
         'secure' => $https,
